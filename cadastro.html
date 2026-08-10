@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOONForge Studios - Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>MOONForge Studios</h1>
+            <p>Reality Was Just The Beginning</p>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index.html#empresa">Empresa</a></li>
+                <li><a href="index.html#tecnologia">Tecnologia</a></li>
+                <li><a href="index.html#jogos">Jogos</a></li>
+                <li><a href="index.html#equipe">Equipe</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Crie sua Conta</h2>
+        <p style="margin-bottom: 30px;">Junte-se à nossa comunidade para acessar alphas exclusivos e novidades.</p>
+
+        <form>
+            <label for="nome">Nome Completo</label>
+            <input type="text" id="nome" required placeholder="Digite seu nome completo">
+
+            <label for="email">E-mail</label>
+            <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" maxlength="9" required placeholder="00000-000" onblur="buscaCEP()">
+
+            <div class="form-row">
+                <div style="flex: 3;">
+                    <label for="rua">Rua / Logradouro</label>
+                    <input type="text" id="rua" placeholder="Rua..." readonly>
+                </div>
+                <div style="flex: 1;">
+                    <label for="numero">Número</label>
+                    <input type="text" id="numero" placeholder="123">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div style="flex: 2;">
+                    <label for="bairro">Bairro</label>
+                    <input type="text" id="bairro" placeholder="Bairro..." readonly>
+                </div>
+                <div style="flex: 2;">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" placeholder="Cidade..." readonly>
+                </div>
+                <div style="flex: 1;">
+                    <label for="uf">Estado</label>
+                    <input type="text" id="uf" placeholder="UF" readonly>
+                </div>
+            </div>
+
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" required placeholder="Digite sua senha">
+
+            <label for="confirmar-senha">Confirmar Senha</label>
+            <input type="password" id="confirmar-senha" required placeholder="Confirme sua senha">
+
+            <button type="submit">Cadastrar</button>
+
+            <p style="margin-top: 20px; font-size: 14px; text-align: center;">
+                Já possui uma conta? <a href="index.html" style="color: #00d4ff; text-decoration: underline;">Voltar para o site</a>
+            </p>
+        </form>
+    </section>
+
+    <footer>
+        <h3>MOONForge Studios</h3>
+        <p>© 2026 MOONForge Studios. Todos os direitos reservados.</p>
+        <p>contato@novaforge.com</p>
+    </footer>
+
+    <script>
+        function buscaCEP() {
+            let cep = document.getElementById('cep').value.replace(/\D/g, '');
+
+            if (cep !== "") {
+                let validacep = /^[0-9]{8}$/;
+
+                if(validacep.test(cep)) {
+                    // Preenche com '...' enquanto carrega
+                    document.getElementById('rua').value = "...";
+                    document.getElementById('bairro').value = "...";
+                    document.getElementById('cidade').value = "...";
+                    document.getElementById('uf').value = "...";
+
+                    // Faz a requisição à API ViaCEP
+                    fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                        .then(response => response.json())
+                        .then(dados => {
+                            if (!("erro" in dados)) {
+                                // Atualiza os campos com os valores da resposta
+                                document.getElementById('rua').value = dados.logradouro;
+                                document.getElementById('bairro').value = dados.bairro;
+                                document.getElementById('cidade').value = dados.localidade;
+                                document.getElementById('uf').value = dados.uf;
+                                // Foca no campo número para facilitar a digitação
+                                document.getElementById('numero').focus();
+                            } else {
+                                alert("CEP não encontrado.");
+                                limpaFormularioCEP();
+                            }
+                        })
+                        .catch(() => {
+                            alert("Erro ao buscar o CEP.");
+                            limpaFormularioCEP();
+                        });
+                } else {
+                    alert("Formato de CEP inválido.");
+                    limpaFormularioCEP();
+                }
+            } else {
+                limpaFormularioCEP();
+            }
+        }
+
+        function limpaFormularioCEP() {
+            document.getElementById('cep').value = "";
+            document.getElementById('rua').value = "";
+            document.getElementById('bairro').value = "";
+            document.getElementById('cidade').value = "";
+            document.getElementById('uf').value = "";
+        }
+    </script>
+
+</body>
+
+</html>

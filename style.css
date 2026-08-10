@@ -1,0 +1,521 @@
+/* ============================= */
+/* RESET */
+/* ============================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    color:white;
+
+    background-image:
+        linear-gradient(rgba(5,10,20,0.75), rgba(5,10,20,0.85)),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1920&q=80");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    line-height:1.6;
+}
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+
+header{
+
+    background:rgba(0,0,0,0.75);
+
+    backdrop-filter:blur(10px);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 60px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+}
+
+.logo h1{
+
+    color:#00d4ff;
+
+    font-size:34px;
+
+}
+
+.logo p{
+
+    color:#d6d6d6;
+
+    font-size:14px;
+
+}
+
+nav ul{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:30px;
+
+}
+
+nav a{
+
+    text-decoration:none;
+
+    color:white;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+nav a:hover{
+
+    color:#00d4ff;
+
+}
+
+/* ============================= */
+/* HERO */
+/* ============================= */
+
+#inicio{
+
+    text-align:center;
+
+    padding:140px 50px;
+
+}
+
+#inicio h2{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+
+}
+
+#inicio p{
+
+    max-width:900px;
+
+    margin:auto;
+
+    font-size:20px;
+
+}
+
+#inicio button{
+
+    margin-top:40px;
+
+    background:#00d4ff;
+
+    color:black;
+
+    border:none;
+
+    padding:18px 35px;
+
+    border-radius:40px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+#inicio button:hover{
+
+    background:white;
+
+    transform:scale(1.05);
+
+}
+
+/* ============================= */
+/* SEÇÕES */
+/* ============================= */
+
+section{
+
+    width:90%;
+
+    max-width:1200px;
+
+    margin:80px auto;
+
+    padding:40px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+
+}
+
+section h2{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+    color:#00d4ff;
+
+    font-size:36px;
+
+}
+
+section p{
+
+    text-align:center;
+
+}
+
+/* ============================= */
+/* CARDS */
+/* ============================= */
+
+div{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:25px;
+
+}
+
+article{
+
+    width:300px;
+
+    background:rgba(255,255,255,.08);
+
+    padding:25px;
+
+    border-radius:15px;
+
+    transition:.3s;
+
+}
+
+article:hover{
+
+    transform:translateY(-8px);
+
+    background:rgba(0,212,255,.15);
+
+}
+
+article h3{
+
+    margin-bottom:15px;
+
+    color:#00d4ff;
+
+}
+
+/* ============================= */
+/* LISTAS */
+/* ============================= */
+
+ul{
+
+    padding-left:25px;
+
+}
+
+li{
+
+    margin:10px 0;
+
+}
+
+/* ============================= */
+/* TABELA */
+/* ============================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:30px;
+
+}
+
+th{
+
+    background:#00d4ff;
+
+    color:black;
+
+    padding:15px;
+
+}
+
+td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border:1px solid rgba(255,255,255,.15);
+
+}
+
+/* ============================= */
+/* FORMULÁRIO */
+/* ============================= */
+
+form{
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:10px;
+
+    margin-top:8px;
+
+    margin-bottom:20px;
+
+    background:rgba(255,255,255,.12);
+
+    color:white;
+
+}
+
+input::placeholder,
+textarea::placeholder{
+
+    color:#dcdcdc;
+
+}
+
+form button{
+
+    width:100%;
+
+    padding:18px;
+
+    background:#00d4ff;
+
+    color:black;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+form button:hover{
+
+    background:white;
+
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+
+footer{
+
+    margin-top:80px;
+
+    padding:40px;
+
+    background:#05070d;
+
+    text-align:center;
+
+}
+
+footer h3{
+
+    color:#00d4ff;
+
+    margin-bottom:15px;
+
+}
+
+footer p{
+
+    color:#cfcfcf;
+
+    margin:5px;
+
+}
+
+/* ============================= */
+/* RESPONSIVO */
+/* ============================= */
+
+@media(max-width:900px){
+
+header{
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+nav ul{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+#inicio h2{
+
+    font-size:40px;
+
+}
+
+div{
+
+    flex-direction:column;
+
+    align-items:center;
+
+}
+
+article{
+
+    width:100%;
+
+}
+
+section{
+
+    padding:25px;
+
+}
+
+}
+
+/* ============================= */
+/* MISSÃO - VISÃO - VALORES */
+/* ============================= */
+
+.cards-info{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:stretch;
+
+    gap:30px;
+
+}
+
+
+.cards-info article{
+
+    flex:1;
+
+    max-width:350px;
+
+    min-height:300px;
+
+}
+
+
+.cards-info article h2{
+
+    color:#00d4ff;
+
+    text-align:center;
+
+    margin-bottom:20px;
+
+}
+
+
+.cards-info article p{
+
+    text-align:center;
+
+}
+
+
+.cards-info ul{
+
+    list-style:none;
+
+    padding:0;
+
+}
+
+/* ============================= */
+/* LAYOUT DE FORMULÁRIO EM LINHA */
+/* ============================= */
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+@media(max-width:600px){
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
